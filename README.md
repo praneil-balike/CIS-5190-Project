@@ -30,6 +30,8 @@ python3 scripts/scrape_news.py --exclude course/url_train.csv --output data/url_
 
 This writes a single-column `url` CSV with full article links, excluding URLs already in the starter CSV or existing output. Repeated runs append newly found URLs. The script collects from public RSS feeds and article sitemaps; see its module docstring for limits and options. The output directory is created automatically.
 
+For a publication range, add `--since YYYY-MM --until YYYY-MM` (used for `data/url_2025.csv`).
+
 If requests fail with `CERTIFICATE_VERIFY_FAILED` on macOS (python.org installs), run `/Applications/Python 3.13/Install Certificates.command` once (adjust the version).
 
 ## Using the shared data
@@ -38,13 +40,14 @@ If requests fail with `CERTIFICATE_VERIFY_FAILED` on macOS (python.org installs)
 
 | File                  | Rows   | Contents                                              |
 | --------------------- | ------ | ----------------------------------------------------- |
-| `url_new.csv`         | 10,000 | Scraped URLs                                          |
-| `train.csv`           | 11,839 | Starter + scraped                                     |
-| `val.csv`             | 2,090  | Starter + scraped                                     |
+| `url_new.csv`         | 10,000 | Scraped URLs, late 2026                               |
+| `url_2025.csv`        | 10,000 | Scraped URLs, Oct 2024 – Nov 2025 (starter period)    |
+| `train.csv`           | 20,316 | Starter + scraped                                     |
+| `val.csv`             | 3,586  | Starter + scraped                                     |
 | `test_local.csv`      | 701    | Held-out starter rows                                 |
 | `test_local_urls.csv` | 701    | Same rows, `url` only, for `course/eval_project_b.py` |
 
-Columns: `url, headline, label, source`. `headline` is the model input, which matches the leaderboard's test input formats (see `to_headline` in `scripts/build_dataset.py`). `label` is `FoxNews` or `NBC`.
+Columns: `url, headline, label, source`. `headline` is the model input, which matches the leaderboard's test input formats (see `to_headline` in `scripts/build_dataset.py`). `label` is `FoxNews` or `NBC`. `source` is `starter`, `url_new` or `url_2025`.
 
 ```bash
 python course/eval_project_b.py --model model.py --preprocess preprocess.py --weights model.pt --csv data/test_local_urls.csv
