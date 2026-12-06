@@ -1,0 +1,9 @@
+torch==2.9.1
+numpy
+pandas
+scikit-learn
+# Local-only tools (NOT available on the leaderboard):
+jupyter
+matplotlib
+huggingface_hub
+datasets

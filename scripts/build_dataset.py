@@ -2,7 +2,7 @@
 """Build shared train/val/test splits from starter and scraped URLs.
 
 Usage (from repo root):
-    python3 scripts/build_dataset.py [--scraped data/url_new.csv ...]
+    python3 scripts/build_dataset.py [--scraped data/url_*.csv ...]
 
 Outputs in data/: train.csv, val.csv, test_local.csv (url, headline, label, source),
 test_local_urls.csv (for course/eval_project_b.py), stats.json.
@@ -40,7 +40,7 @@ def load(starter: Path, scraped: list) -> pd.DataFrame:
     frames = [pd.read_csv(starter).assign(source="starter")]
     for path in scraped:
         if path.exists():
-            frames.append(pd.read_csv(path).assign(source="scraped"))
+            frames.append(pd.read_csv(path).assign(source=path.stem))
         else:
             print(f"Note: {path} not found, skipping.")
     df = pd.concat(frames, ignore_index=True).dropna(subset=["url"])
@@ -66,7 +66,7 @@ def split(df: pd.DataFrame, test_frac: float, val_frac: float, seed: int):
     starter = df[df["source"] == "starter"]
     rest, test = train_test_split(starter, test_size=test_frac,
                                   stratify=starter["label"], random_state=seed)
-    pool = pd.concat([rest, df[df["source"] == "scraped"]])
+    pool = pd.concat([rest, df[df["source"] != "starter"]])
     train, val = train_test_split(pool, test_size=val_frac,
                                   stratify=pool["label"], random_state=seed)
     return train, val, test
@@ -84,7 +84,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--starter", type=Path, default=Path("course/url_train.csv"))
-    p.add_argument("--scraped", type=Path, nargs="*", default=[Path("data/url_new.csv")])
+    p.add_argument("--scraped", type=Path, nargs="*", default=sorted(Path("data").glob("url_*.csv")))
     p.add_argument("--outdir", type=Path, default=Path("data"))
     p.add_argument("--test-frac", type=float, default=0.15,
                    help="fraction of starter rows held out as test_local")

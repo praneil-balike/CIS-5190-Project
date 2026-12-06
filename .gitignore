@@ -16,3 +16,6 @@ venv/
 
 # Local run logs
 *.log
+
+# Downloaded pretrained weights and local submission builds
+pretrained/
