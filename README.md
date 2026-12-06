@@ -34,7 +34,7 @@ If requests fail with `CERTIFICATE_VERIFY_FAILED` on macOS (python.org installs)
 
 ## Using the shared data
 
-`data/` holds the cleaned dataset splits; use them as is.
+`data/` holds the cleaned dataset splits (duplicate headlines and headlines with conflicting labels removed); use them as is.
 
 | File                  | Rows   | Contents                                              |
 | --------------------- | ------ | ----------------------------------------------------- |
