@@ -1,33 +1,35 @@
 {
   "seed": 5190,
   "train": {
-    "n": 11839,
+    "n": 20316,
     "labels": {
-      "FoxNews": 5945,
-      "NBC": 5894
+      "FoxNews": 10194,
+      "NBC": 10122
     },
     "sources": {
-      "scraped": 8467,
-      "starter": 3372
+      "url_2025": 8515,
+      "url_new": 8380,
+      "starter": 3421
     },
     "mean_words": {
       "FoxNews": 11.11,
-      "NBC": 8.08
+      "NBC": 8.07
     }
   },
   "val": {
-    "n": 2090,
+    "n": 3586,
     "labels": {
-      "FoxNews": 1050,
-      "NBC": 1040
+      "FoxNews": 1799,
+      "NBC": 1787
     },
     "sources": {
-      "scraped": 1493,
-      "starter": 597
+      "url_new": 1577,
+      "url_2025": 1461,
+      "starter": 548
     },
     "mean_words": {
-      "FoxNews": 11.11,
-      "NBC": 8.02
+      "FoxNews": 11.17,
+      "NBC": 8.1
     }
   },
   "test_local": {
