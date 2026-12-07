@@ -38,6 +38,8 @@ If requests fail with `CERTIFICATE_VERIFY_FAILED` on macOS (python.org installs)
 
 `data/` holds the cleaned dataset splits (duplicate headlines and headlines with conflicting labels removed); use them as is.
 
+Cleaned data for use can also be found on [Hugging Face](https://huggingface.co/datasets/pbalike/FoxNBCNewsLabeled).
+
 | File                  | Rows   | Contents                                              |
 | --------------------- | ------ | ----------------------------------------------------- |
 | `url_new.csv`         | 10,000 | Scraped URLs, late 2026                               |
