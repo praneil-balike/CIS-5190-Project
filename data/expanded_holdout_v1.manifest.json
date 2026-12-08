@@ -1,0 +1,20 @@
+{
+  "source": "data/expanded_balanced_v1.csv",
+  "source_sha256": "9042aa43f850cf4bf96d1a01afb742bebc83e4061783b23c8363a5d7b1624b05",
+  "seed": 5190,
+  "folds": 10,
+  "near_duplicate_jaccard": 0.8,
+  "train_rows": 17718,
+  "holdout_rows": 1966,
+  "train_label_type": {
+    "NBC:slideshow": 1,
+    "FoxNews:article": 8857,
+    "NBC:article": 2887,
+    "NBC:video": 5973
+  },
+  "holdout_label_type": {
+    "FoxNews:article": 985,
+    "NBC:video": 661,
+    "NBC:article": 320
+  }
+}

@@ -2,6 +2,9 @@ torch==2.9.1
 numpy
 pandas
 scikit-learn
+xgboost
+scipy
+certifi
 # Local-only tools (NOT available on the leaderboard):
 jupyter
 matplotlib

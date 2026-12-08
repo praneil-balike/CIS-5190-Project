@@ -19,3 +19,10 @@ venv/
 
 # Downloaded pretrained weights and local submission builds
 pretrained/
+.cache/
+results/oof_smoke/
+results/oof/*.pt
+results/**/*.pkl
+results/**/*.bin
+data/expanded_v1.csv
+data/expanded_v1.manifest.json

@@ -1,0 +1,22 @@
+{
+  "target_total": 40000,
+  "frozen": {
+    "data/train.csv": "1bc9a805e19a03b393bc5aab9d471f3afc31cd390939d159a4e7a7d0de306cd9",
+    "data/val.csv": "f213394d947585404a8c9331b49156260218e84a4cf1e10c3a47c342c5a55fb7",
+    "data/test_local.csv": "f636376cb8d888bfaa3971c5612f300bda045650142b2cd5b5ba3c8c6026d80d"
+  },
+  "new_rows": 19684,
+  "total_expanded": 19684,
+  "selected_by_label_type": {
+    "NBC:slideshow": 1,
+    "FoxNews:article": 9842,
+    "NBC:article": 3207,
+    "NBC:video": 6634
+  },
+  "inspected": {
+    "candidate": 32126,
+    "holdout_or_duplicate": 5777,
+    "conflicting_label": 2
+  },
+  "seed": 5190
+}

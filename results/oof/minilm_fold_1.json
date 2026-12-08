@@ -1,0 +1,10 @@
+{
+  "fold": 1,
+  "folds": 2,
+  "seed": 5190,
+  "epochs": 1,
+  "pretrained_sha256": "54609dea3ff88f3167f049eeadbfe780b1173a3117bfac862134ebcd8ce33661",
+  "train_rows": 2000,
+  "held_rows": 2000,
+  "device": "cpu"
+}

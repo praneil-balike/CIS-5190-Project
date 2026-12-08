@@ -1,0 +1,8 @@
+{
+  "folds": 2,
+  "inner_folds": 2,
+  "seed": 5190,
+  "rows": 4000,
+  "mini_lm": "requires train_minilm_fold.py outputs",
+  "cnn": "requires independently trained fold checkpoints"
+}

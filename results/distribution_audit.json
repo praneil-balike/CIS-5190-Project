@@ -1,0 +1,159 @@
+{
+  "train": {
+    "rows": 20316,
+    "groups": [
+      {
+        "source": "starter",
+        "label": "FoxNews",
+        "type": "article",
+        "rows": 1723,
+        "mean_words": 10.688
+      },
+      {
+        "source": "starter",
+        "label": "NBC",
+        "type": "article",
+        "rows": 1007,
+        "mean_words": 6.509
+      },
+      {
+        "source": "starter",
+        "label": "NBC",
+        "type": "slideshow",
+        "rows": 138,
+        "mean_words": 5.319
+      },
+      {
+        "source": "starter",
+        "label": "NBC",
+        "type": "video",
+        "rows": 553,
+        "mean_words": 10.262
+      },
+      {
+        "source": "url_2025",
+        "label": "FoxNews",
+        "type": "article",
+        "rows": 4256,
+        "mean_words": 11.101
+      },
+      {
+        "source": "url_2025",
+        "label": "NBC",
+        "type": "article",
+        "rows": 4259,
+        "mean_words": 8.061
+      },
+      {
+        "source": "url_new",
+        "label": "FoxNews",
+        "type": "article",
+        "rows": 4215,
+        "mean_words": 11.281
+      },
+      {
+        "source": "url_new",
+        "label": "NBC",
+        "type": "article",
+        "rows": 4165,
+        "mean_words": 8.249
+      }
+    ]
+  },
+  "val": {
+    "rows": 3586,
+    "groups": [
+      {
+        "source": "starter",
+        "label": "FoxNews",
+        "type": "article",
+        "rows": 278,
+        "mean_words": 10.86
+      },
+      {
+        "source": "starter",
+        "label": "NBC",
+        "type": "article",
+        "rows": 156,
+        "mean_words": 6.808
+      },
+      {
+        "source": "starter",
+        "label": "NBC",
+        "type": "slideshow",
+        "rows": 22,
+        "mean_words": 5.409
+      },
+      {
+        "source": "starter",
+        "label": "NBC",
+        "type": "video",
+        "rows": 92,
+        "mean_words": 10.576
+      },
+      {
+        "source": "url_2025",
+        "label": "FoxNews",
+        "type": "article",
+        "rows": 742,
+        "mean_words": 11.23
+      },
+      {
+        "source": "url_2025",
+        "label": "NBC",
+        "type": "article",
+        "rows": 719,
+        "mean_words": 8.138
+      },
+      {
+        "source": "url_new",
+        "label": "FoxNews",
+        "type": "article",
+        "rows": 779,
+        "mean_words": 11.225
+      },
+      {
+        "source": "url_new",
+        "label": "NBC",
+        "type": "article",
+        "rows": 798,
+        "mean_words": 8.114
+      }
+    ]
+  },
+  "test_local": {
+    "rows": 701,
+    "groups": [
+      {
+        "source": "starter",
+        "label": "FoxNews",
+        "type": "article",
+        "rows": 354,
+        "mean_words": 10.76
+      },
+      {
+        "source": "starter",
+        "label": "NBC",
+        "type": "article",
+        "rows": 201,
+        "mean_words": 6.617
+      },
+      {
+        "source": "starter",
+        "label": "NBC",
+        "type": "slideshow",
+        "rows": 18,
+        "mean_words": 5.778
+      },
+      {
+        "source": "starter",
+        "label": "NBC",
+        "type": "video",
+        "rows": 128,
+        "mean_words": 10.055
+      }
+    ]
+  },
+  "cross_split_duplicates": 0,
+  "conflicting_labels": 0
+}

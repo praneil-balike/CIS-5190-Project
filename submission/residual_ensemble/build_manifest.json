@@ -1,0 +1,13 @@
+{
+  "base_checkpoint_sha256": "68d296d2121b71d0e4237c4b65625175da4acf6d6131dcca0b7d1d7d81b7401a",
+  "payload_sha256": "1a7e7af4dd2f16f69c825d945cd2e3df1fc129c00996789d4ba12e5f365004e4",
+  "payload_bytes": 2809350,
+  "checkpoint_bytes": 73744575,
+  "dependencies_at_inference": [
+    "torch",
+    "numpy",
+    "scipy",
+    "scikit-learn"
+  ],
+  "xgboost_needed_at_inference": false
+}
