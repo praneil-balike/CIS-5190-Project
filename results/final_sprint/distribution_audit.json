@@ -1,0 +1,184 @@
+{
+  "course_starter": {
+    "rows": 4670,
+    "label_type": {
+      "FoxNews:article": 2355,
+      "NBC:article": 1364,
+      "NBC:slideshow": 178,
+      "NBC:video": 773
+    },
+    "mean_words": {
+      "FoxNews": 10.719,
+      "NBC": 7.706
+    },
+    "vocabulary_size": 10070,
+    "exact_duplicate_headlines": 0,
+    "top_categories": {
+      "FoxNews": {
+        "politics": 527,
+        "us": 391,
+        "sports": 357,
+        "media": 305,
+        "entertainment": 220,
+        "world": 174,
+        "live-news": 105,
+        "opinion": 80
+      },
+      "NBC": {
+        "select": 430,
+        "now": 341,
+        "nightly-news": 262,
+        "politics": 241,
+        "news": 239,
+        "slideshow": 178,
+        "world": 151,
+        "meet-the-press": 134
+      }
+    },
+    "periods": "unavailable_from_URL"
+  },
+  "shared_20k_train": {
+    "rows": 20316,
+    "label_type": {
+      "FoxNews:article": 10194,
+      "NBC:article": 9431,
+      "NBC:slideshow": 138,
+      "NBC:video": 553
+    },
+    "mean_words": {
+      "FoxNews": 11.106,
+      "NBC": 8.067
+    },
+    "vocabulary_size": 21204,
+    "exact_duplicate_headlines": 0,
+    "top_categories": {
+      "FoxNews": {
+        "politics": 2327,
+        "us": 1325,
+        "outkick-sports": 1229,
+        "media": 1141,
+        "sports": 998,
+        "entertainment": 727,
+        "world": 521,
+        "opinion": 413
+      },
+      "NBC": {
+        "news": 2816,
+        "politics": 2166,
+        "world": 1343,
+        "sports": 662,
+        "business": 638,
+        "pop-culture": 420,
+        "select": 320,
+        "health": 274
+      }
+    },
+    "periods": "unavailable_from_URL"
+  },
+  "expanded_40k_new": {
+    "rows": 19684,
+    "label_type": {
+      "FoxNews:article": 9842,
+      "NBC:article": 3207,
+      "NBC:slideshow": 1,
+      "NBC:video": 6634
+    },
+    "mean_words": {
+      "FoxNews": 11.255,
+      "NBC": 9.516
+    },
+    "vocabulary_size": 18887,
+    "exact_duplicate_headlines": 0,
+    "top_categories": {
+      "FoxNews": {
+        "politics": 2600,
+        "sports": 1682,
+        "us": 1380,
+        "media": 1356,
+        "entertainment": 863,
+        "world": 455,
+        "opinion": 442,
+        "health": 248
+      },
+      "NBC": {
+        "video": 2619,
+        "now": 1853,
+        "nightly-news": 1408,
+        "news": 1224,
+        "politics": 712,
+        "meet-the-press": 614,
+        "business": 314,
+        "sports": 241
+      }
+    },
+    "periods": {
+      "2025-11": 4066,
+      "2025-09": 2696,
+      "2025-10": 2581,
+      "2025-01": 2129,
+      "2024-12": 1782,
+      "2025-08": 1250,
+      "2025-06": 1140,
+      "2024-10": 1106,
+      "2025-03": 885,
+      "2024-11": 881,
+      "2025-02": 773,
+      "unknown": 264
+    }
+  },
+  "expanded_38k_train_new": {
+    "rows": 17718,
+    "label_type": {
+      "FoxNews:article": 8857,
+      "NBC:article": 2887,
+      "NBC:slideshow": 1,
+      "NBC:video": 5973
+    },
+    "mean_words": {
+      "FoxNews": 11.251,
+      "NBC": 9.523
+    },
+    "vocabulary_size": 18075,
+    "exact_duplicate_headlines": 0,
+    "top_categories": {
+      "FoxNews": {
+        "politics": 2340,
+        "sports": 1514,
+        "us": 1252,
+        "media": 1210,
+        "entertainment": 774,
+        "world": 418,
+        "opinion": 390,
+        "health": 225
+      },
+      "NBC": {
+        "video": 2361,
+        "now": 1663,
+        "nightly-news": 1275,
+        "news": 1102,
+        "politics": 637,
+        "meet-the-press": 555,
+        "business": 285,
+        "sports": 215
+      }
+    },
+    "periods": {
+      "2025-11": 3675,
+      "2025-09": 2424,
+      "2025-10": 2312,
+      "2025-01": 1920,
+      "2024-12": 1608,
+      "2025-08": 1124,
+      "2025-06": 1021,
+      "2024-10": 988,
+      "2025-03": 804,
+      "2024-11": 788,
+      "2025-02": 696,
+      "unknown": 242
+    }
+  },
+  "near_duplicate_leakage": {
+    "train_rows_similar_to_frozen_holdouts_jaccard_0_8": 2,
+    "expanded_rows_similar_to_frozen_holdouts_jaccard_0_8": 0
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "base_checkpoint_sha256": "34a8556c2d65c462bedfa6fb3d22bfffb3666cedb051968356617870716a0a28",
+  "style_payload_sha256": "0d6fa330750cdf5d7b4d74b30095766a9e5d115dc87c5d7a40bae3c84c75159a",
+  "stack": {
+    "stack_c": 1.0,
+    "stack_coef": [
+      0.44022281951963177,
+      0.1200971513501507,
+      0.5693165539355137
+    ],
+    "stack_intercept": 0.22249918289323656,
+    "calibration_rows": 983,
+    "evaluation_rows": 983,
+    "split_seed": 5191
+  },
+  "candidates": {
+    "01": {
+      "method": "baseline",
+      "model_pt_sha256": "34a8556c2d65c462bedfa6fb3d22bfffb3666cedb051968356617870716a0a28",
+      "model_pt_bytes": 70934915
+    },
+    "02": {
+      "method": "blend",
+      "model_pt_sha256": "4038559b69e8b678f893aacf94f9d5ead1918c1c381000c696fffab149eb1784",
+      "model_pt_bytes": 75681087
+    },
+    "03": {
+      "method": "stack",
+      "model_pt_sha256": "4038559b69e8b678f893aacf94f9d5ead1918c1c381000c696fffab149eb1784",
+      "model_pt_bytes": 75681087
+    }
+  }
+}

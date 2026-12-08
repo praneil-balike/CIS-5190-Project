@@ -1,0 +1,12 @@
+{
+  "stack_c": 1.0,
+  "stack_coef": [
+    0.44022281951963177,
+    0.1200971513501507,
+    0.5693165539355137
+  ],
+  "stack_intercept": 0.22249918289323656,
+  "calibration_rows": 983,
+  "evaluation_rows": 983,
+  "split_seed": 5191
+}

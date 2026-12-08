@@ -1,0 +1,17 @@
+{
+  "01": {
+    "rows": 100,
+    "max_probability_error": 1.480903621953189e-08,
+    "labels_match": true
+  },
+  "02": {
+    "rows": 100,
+    "max_probability_error": 8.607687951300846e-08,
+    "labels_match": true
+  },
+  "03": {
+    "rows": 100,
+    "max_probability_error": 1.735879406883356e-07,
+    "labels_match": true
+  }
+}

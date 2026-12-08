@@ -35,12 +35,20 @@ GROUPS = {
 
 
 def train(train_path, val_path, output, folds=5, seed=5190, max_rows=None,
-          expansion=None, source_weights=None, type_weights=None):
+          expansion=None, source_weights=None, type_weights=None, source_include=None,
+          exclude_expanded_videos=False, groups=None, drop_feature_prefix=None,
+          balance_labels=False):
     train_df = pd.read_csv(train_path).fillna({"headline": ""})
     if expansion:
         extra = pd.read_csv(expansion).fillna({"headline": ""})
         train_df = pd.concat([train_df, extra], ignore_index=True)
         train_df = train_df.drop_duplicates("headline", keep="first")
+    if source_include:
+        train_df = train_df[train_df.source.isin(source_include)]
+    if exclude_expanded_videos and "content_type" in train_df:
+        train_df = train_df[~((train_df.source == "expanded_sitemap") &
+                              (train_df.content_type.isin(["video", "slideshow"])))].copy()
+    train_df = train_df.reset_index(drop=True)
     val_df = pd.read_csv(val_path).fillna({"headline": ""})
     if max_rows:
         train_df = train_df.groupby("label", group_keys=False).sample(frac=1, random_state=seed).head(max_rows)
@@ -56,20 +64,25 @@ def train(train_path, val_path, output, folds=5, seed=5190, max_rows=None,
                           for source, typ in zip(train_df.source, content)], dtype=float)
     if np.any(weights <= 0):
         raise ValueError("All source and content-type weights must be positive")
+    if balance_labels:
+        weights[y == 1] *= weights[y == 0].sum() / weights[y == 1].sum()
     if set(train_df.headline) & set(val_df.headline):
         raise ValueError("Normalized headline overlap between training and validation")
     fit_idx, select_idx = train_test_split(np.arange(len(y)), test_size=0.2,
                                            random_state=seed, stratify=y)
     fit_text = [train_text[i] for i in fit_idx]
     select_text = [train_text[i] for i in select_idx]
-    fit_lm = ConditionalLM().fit(fit_text, y[fit_idx])
-    x_fit = np.hstack([matrix(fit_text), crossfit(fit_text, y[fit_idx], folds, seed)])
+    fit_lm = ConditionalLM().fit(fit_text, y[fit_idx], weights[fit_idx])
+    x_fit = np.hstack([matrix(fit_text), crossfit(fit_text, y[fit_idx], folds, seed, weights[fit_idx])])
     x_select = np.hstack([matrix(select_text), fit_lm.transform(select_text)])
     names = list(FEATURE_NAMES) + list(LM_FEATURE_NAMES)
     output.mkdir(parents=True, exist_ok=True)
     rows = []
     best = None
-    for group, selected in GROUPS.items():
+    active_groups = groups or tuple(GROUPS)
+    for group in active_groups:
+        selected = [n for n in GROUPS[group] if not drop_feature_prefix or
+                    not n.startswith(drop_feature_prefix)]
         indices = [names.index(n) for n in selected]
         model = xgb.XGBClassifier(n_estimators=350, max_depth=3, learning_rate=0.04,
                                   reg_lambda=8, min_child_weight=8, subsample=0.8,
@@ -87,8 +100,8 @@ def train(train_path, val_path, output, folds=5, seed=5190, max_rows=None,
         if best is None or result["selection"]["log_loss"] < best[0]["selection"]["log_loss"] - 0.002:
             best = (result, model, selected, p_val)
     result, _, selected, _ = best
-    full_lm = ConditionalLM().fit(train_text, y)
-    x_train = np.hstack([matrix(train_text), crossfit(train_text, y, folds, seed)])
+    full_lm = ConditionalLM().fit(train_text, y, weights)
+    x_train = np.hstack([matrix(train_text), crossfit(train_text, y, folds, seed, weights)])
     x_val = np.hstack([matrix(val_text), full_lm.transform(val_text)])
     indices = [names.index(n) for n in selected]
     model = xgb.XGBClassifier(n_estimators=result["trees"], max_depth=3, learning_rate=0.04,
@@ -111,6 +124,11 @@ def train(train_path, val_path, output, folds=5, seed=5190, max_rows=None,
                                                        "folds": folds, "seed": seed,
                                                        "expansion": str(expansion) if expansion else None,
                                                        "source_weights": source_weights, "type_weights": type_weights,
+                                                       "source_include": source_include,
+                                                       "exclude_expanded_videos": exclude_expanded_videos,
+                                                       "groups": list(active_groups),
+                                                       "drop_feature_prefix": drop_feature_prefix,
+                                                       "balance_labels": balance_labels,
                                                        "selection": "stratified 20% of training split",
                                                        "frozen_validation": metrics(y_val, p_val)}, indent=2))
 
@@ -125,6 +143,15 @@ if __name__ == "__main__":
     parser.add_argument("--expansion", type=Path)
     parser.add_argument("--source-weights", type=json.loads, default={})
     parser.add_argument("--type-weights", type=json.loads, default={})
+    parser.add_argument("--source-include", help="Comma-separated source names to retain")
+    parser.add_argument("--exclude-expanded-videos", action="store_true")
+    parser.add_argument("--groups", default="", help="Comma-separated ablation groups; default all")
+    parser.add_argument("--drop-feature-prefix")
+    parser.add_argument("--balance-labels", action="store_true")
     args = parser.parse_args()
     train(args.train, args.val, args.output, args.folds, max_rows=args.max_rows,
-          expansion=args.expansion, source_weights=args.source_weights, type_weights=args.type_weights)
+          expansion=args.expansion, source_weights=args.source_weights, type_weights=args.type_weights,
+          source_include=args.source_include.split(",") if args.source_include else None,
+          exclude_expanded_videos=args.exclude_expanded_videos,
+          groups=args.groups.split(",") if args.groups else None,
+          drop_feature_prefix=args.drop_feature_prefix, balance_labels=args.balance_labels)
