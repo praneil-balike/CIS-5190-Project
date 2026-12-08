@@ -120,3 +120,16 @@ The 70/30 validation calibration split is a **preliminary** stacking experiment.
 The 38,034-row model that excludes the new independent holdout scored 90.54% on that 1,966-row holdout. This holdout comes from the same new sitemap sources, so it is not a grader estimate. On the frozen 701-row local test, the original MiniLM + TF-IDF baseline scored 86.59%; the experimental residual submission scored 87.02% (610 versus 607 correct). The exact McNemar p-value was 0.766 and the paired bootstrap 95% interval for its accuracy gain was -1.43 to +2.28 percentage points. It corrected 24 baseline errors and overturned 21 correct baseline predictions. Its NBC video subset accuracy was lower (80.47% versus 85.16%). These data do not establish a reliable grader improvement. The CNN alone scored 80.74% on local test and was not included in the residual submission.
 
 Detailed metrics, permutation importance, ablations, error examples, calibration plots, and source/content-type comparisons are in `results/`. The notebook `notebooks/stylometric_residual_ensemble.ipynb` gives the experimental narrative. The portable candidate lives in `submission/residual_ensemble/`; the original team submission remains available for comparison. Do not select additional hyperparameters using `data/test_local.csv`.
+
+## Grader candidate packages
+
+`submission/grader_candidates/` contains four independent subfolders. **Each subfolder contains only `model.py`, `preprocess.py`, and `model.pt`**; submit the three files from one subfolder together. None has been submitted to the grader from this repository. All four passed the local course evaluator on frozen validation. Their selection used validation evidence, not new local-test tuning.
+
+| Subfolder | Model | Frozen validation | Starter validation |
+| --- | --- | ---: | ---: |
+| `01_residual_20k` | Conditional residual with 20k stylometric model | 91.47% | 87.59% |
+| `02_logistic_stack_20k` | L2 logistic stack of MiniLM, TF-IDF, and stylometry | 91.44% | 87.41% |
+| `03_residual_40k_weighted` | Conditional residual with weighted 40k stylometric model | 90.91% | 86.68% |
+| `04_static_blend_40k_weighted` | 60% team baseline + 40% weighted stylometry | 90.85% | 87.04% |
+
+The original team baseline scored 89.77% overall and 86.50% on starter validation. Try the 20k residual and logistic stack first; the two 40k packages test whether the added course-period video data helps on the hidden grader. These are plausible candidates, not guaranteed improvements. Rebuild into a fresh directory with `.venv/bin/python scripts/build_grader_candidates.py --output submission/grader_candidates_rebuilt` after generating the 40k portable payload, and reproduce the comparison with `.venv/bin/python scripts/compare_grader_candidates.py`.

@@ -45,7 +45,7 @@ def get_model():
 '''
 
 
-def run(payload_path, output):
+def run(payload_path, output, submission_only=False):
     base = Path("submission/minilm_l12_submission3")
     payload = payload_path.read_bytes()
     output.mkdir(parents=True, exist_ok=True)
@@ -60,12 +60,13 @@ def run(payload_path, output):
         state = state["state_dict"]
     state["portable_payload"] = torch.tensor(list(payload), dtype=torch.uint8)
     torch.save(state, output / "model.pt")
-    (output / "build_manifest.json").write_text(json.dumps({
-        "base_checkpoint_sha256": hashlib.sha256((base / "model.pt").read_bytes()).hexdigest(),
-        "payload_sha256": hashlib.sha256(payload).hexdigest(),
-        "payload_bytes": len(payload), "checkpoint_bytes": (output / "model.pt").stat().st_size,
-        "dependencies_at_inference": ["torch", "numpy", "scipy", "scikit-learn"],
-        "xgboost_needed_at_inference": False}, indent=2))
+    if not submission_only:
+        (output / "build_manifest.json").write_text(json.dumps({
+            "base_checkpoint_sha256": hashlib.sha256((base / "model.pt").read_bytes()).hexdigest(),
+            "payload_sha256": hashlib.sha256(payload).hexdigest(),
+            "payload_bytes": len(payload), "checkpoint_bytes": (output / "model.pt").stat().st_size,
+            "dependencies_at_inference": ["torch", "numpy", "scipy", "scikit-learn"],
+            "xgboost_needed_at_inference": False}, indent=2))
     print(output)
 
 
@@ -73,5 +74,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--payload", type=Path, default=Path("results/residual_ensemble/portable_payload.bin"))
     parser.add_argument("--output", type=Path, default=Path("submission/residual_ensemble"))
+    parser.add_argument("--submission-only", action="store_true",
+                        help="Write exactly model.py, preprocess.py, and model.pt")
     args = parser.parse_args()
-    run(args.payload, args.output)
+    run(args.payload, args.output, args.submission_only)
